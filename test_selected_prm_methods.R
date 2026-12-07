@@ -1,4 +1,4 @@
-# Base-R checks for the published illustrative PRM methods.
+# Base-R checks for peptide mass, digestion and retention-time utilities.
 source("selected_prm_methods.R")
 stopifnot(is.finite(oblicz_mz_PRM("ACDK", 2L)))
 stopifnot(oblicz_mase_peptydu_PRM("C") > oblicz_mase_peptydu_PRM("A"))
