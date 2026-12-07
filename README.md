@@ -2,6 +2,8 @@
 
 **Peptide and precursor selection for targeted LC–MS/MS · MSc research · R**
 
+[![R helper checks](https://github.com/Daniello333/prm-targeted-proteomics/actions/workflows/test.yml/badge.svg)](https://github.com/Daniello333/prm-targeted-proteomics/actions/workflows/test.yml)
+
 This project develops candidate peptide lists for parallel reaction monitoring (PRM) from a panel of **741 human proteins**. It combines in-silico digestion with DIA-NN identification evidence, fragment-ion quality and chromatographic retention times.
 
 ## Workflow
