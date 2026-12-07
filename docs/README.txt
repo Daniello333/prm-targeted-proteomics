@@ -93,7 +93,5 @@ ale ograniczono je do katalogu roboczego i katalogu zawierającego skrypty.
 Dzięki temu skrypty nie wybierają przypadkowych kopii plików z katalogów
 Downloads lub Desktop.
 
-Wersja załącznikowa zachowuje wykonywalne instrukcje R z wersji użytych do
-końcowych obliczeń. Zmiany dotyczą komentarzy oraz nazw samych plików .R;
-logika analityczna i działające mechanizmy wyszukiwania danych nie zostały
-zmienione.
+Skrypty odpowiadają pięciu etapom analizy wykorzystanej w pracy magisterskiej.
+Dokumentacja opisuje wymagane dane wejściowe i kolejność ich przetwarzania.
