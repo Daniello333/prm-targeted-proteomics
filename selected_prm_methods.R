@@ -1,8 +1,7 @@
-# Selected functions adapted from the five-stage MSc targeted-proteomics PRM pipeline.
-# The original pipeline reads external FASTA, target-panel and DIA-NN datasets.
-# This small self-contained excerpt demonstrates sequence digestion, peptide mass,
-# precursor m/z calculation with fixed carbamidomethyl C, and iRT time transfer.
-# NOT a replacement for complete peptide ranking / DIA filtering / scheduling.
+# Stand-alone utility functions used in peptide and precursor planning.
+# The complete analysis also requires FASTA, target-panel and DIA-NN inputs.
+# These functions cover digestion, peptide mass, precursor m/z (fixed CAM-C),
+# and iRT transfer. DIA evidence integration and ranking are implemented in scripts/.
 
 masa_reszt_PRM <- c(
   A = 71.037113805,
