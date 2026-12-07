@@ -14,6 +14,20 @@ This project develops candidate peptide lists for parallel reaction monitoring (
 | 4 | [`04_okna_retencji_i_propozycje_zamian.R`](scripts/04_okna_retencji_i_propozycje_zamian.R) | Retention-window crowding and peptide substitutions |
 | 5 | [`05_kalibracja_iRT_i_listy_rozszerzone.R`](scripts/05_kalibracja_iRT_i_listy_rozszerzone.R) | iRT calibration and extended lists using 60-minute evidence |
 
+### Data flow
+
+```mermaid
+flowchart TD
+  A[Human FASTA + target panel] --> B[In-silico digestion and peptide filters]
+  B --> C[Match DIA-NN identification evidence]
+  D[DIA-NN 30- and 60-minute reports] --> C
+  C --> E[Rank peptide and precursor candidates]
+  E --> F[Assess retention-window crowding]
+  E --> G[iRT calibration and retention-time transfer]
+  F --> H[Baseline PRM candidate lists]
+  G --> I[Extended PRM candidate lists]
+  H --> I
+```
 ## Results
 
 The baseline lists covered **596 of 741 proteins**. Incorporating qualifying evidence from 60-minute gradients increased coverage to **609 proteins**, adding 13 proteins.
@@ -52,6 +66,14 @@ Required external inputs:
 Exact historical filenames and the dependencies between stages are described in [`docs/README.txt`](docs/README.txt) and [`docs/WEJSCIA_DO_PIPELINE.txt`](docs/WEJSCIA_DO_PIPELINE.txt). Each stage writes its own output directory and reads results from preceding stages.
 
 The original DIA-NN reports, FASTA and target-panel spreadsheet are not distributed here. **An end-to-end rerun therefore requires those external inputs**; the included R checks cover selected utility functions rather than the complete pipeline.
+
+For a **base-R demonstration without external data**, run:
+
+```bash
+Rscript examples/demo_prm_methods.R
+```
+
+This example illustrates sequence digestion, precursor m/z calculation and iRT transfer using synthetic inputs. It does not reconstruct experimental rankings or candidate lists. To check the helper functions, run `Rscript test_selected_prm_methods.R`.
 
 ## Interpretation
 
