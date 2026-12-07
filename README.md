@@ -1,57 +1,60 @@
-# PRM target list planning from DIA proteomics — MSc research
+# PRM Targeted Proteomics
 
-**Bioinformatics MSc research project · R · LC–MS/MS · DIA-NN · targeted proteomics**
+**Peptide and precursor selection for targeted LC–MS/MS · MSc research · R**
 
-An R workflow for selecting **protein-specific peptides and precursor candidates** for parallel reaction monitoring (PRM), integrating in-silico proteolytic digestion, DIA-derived identification evidence, fragment-ion quality and chromatographic retention-time information. Analysis targeted a **741-protein Homo sapiens panel**.
+This project develops candidate peptide lists for parallel reaction monitoring (PRM) from a panel of **741 human proteins**. It combines in-silico digestion with DIA-NN identification evidence, fragment-ion quality and chromatographic retention times.
 
-> **Scope:** Research pipeline from a completed academic analysis. The source DIA-NN reports and input FASTA/panel files are *not* included; a full rerun requires the external files listed below. Numerical results shown here were verified against the provided exported result tables, not independently recomputed from the original DIA input.
+## Workflow
 
-## Pipeline
-
-| Stage | Script | Main purpose |
+| Stage | Script | Analysis |
 | --- | --- | --- |
-| 1 | [`01_przygotowanie_fasta_i_trawienie_in_silico.R`](scripts/01_przygotowanie_fasta_i_trawienie_in_silico.R) | FASTA preparation, Trypsin/Lys-C digestion comparison, unique peptide candidates and ragged-end filters |
-| 2 | [`02_kryteria_doswiadczalne_DIA_NN.R`](scripts/02_kryteria_doswiadczalne_DIA_NN.R) | Merge candidates with DIA-NN results, apply experimental criteria and score fragment evidence |
-| 3 | [`03_listy_peptydowo_prekursorowe.R`](scripts/03_listy_peptydowo_prekursorowe.R) | Assemble candidate Top 2 / Top 3 precursor lists |
-| 4 | [`04_okna_retencji_i_propozycje_zamian.R`](scripts/04_okna_retencji_i_propozycje_zamian.R) | Quantify chromatographic co-elution / window congestion and evaluate controlled peptide substitutions |
-| 5 | [`05_kalibracja_iRT_i_listy_rozszerzone.R`](scripts/05_kalibracja_iRT_i_listy_rozszerzone.R) | Calibrate iRT between 60- and 30-minute gradients; expand candidate lists |
+| 1 | [`01_przygotowanie_fasta_i_trawienie_in_silico.R`](scripts/01_przygotowanie_fasta_i_trawienie_in_silico.R) | FASTA preparation, trypsin/Lys-C digestion and sequence filters |
+| 2 | [`02_kryteria_doswiadczalne_DIA_NN.R`](scripts/02_kryteria_doswiadczalne_DIA_NN.R) | DIA evidence, peptide criteria and fragment scoring |
+| 3 | [`03_listy_peptydowo_prekursorowe.R`](scripts/03_listy_peptydowo_prekursorowe.R) | Baseline Top 2 and Top 3 candidate lists |
+| 4 | [`04_okna_retencji_i_propozycje_zamian.R`](scripts/04_okna_retencji_i_propozycje_zamian.R) | Retention-window crowding and peptide substitutions |
+| 5 | [`05_kalibracja_iRT_i_listy_rozszerzone.R`](scripts/05_kalibracja_iRT_i_listy_rozszerzone.R) | iRT calibration and extended lists using 60-minute evidence |
 
-## Selected results
+## Results
 
-The reported experimental filters and fragment evidence identified **596 of 741 panel proteins** for the baseline 30-minute list. Integration of additional 60-minute data increased the coverage to **609 proteins**, i.e. **13 additional proteins**.
+The baseline lists covered **596 of 741 proteins**. Incorporating qualifying evidence from 60-minute gradients increased coverage to **609 proteins**, adding 13 proteins.
 
-| List | Baseline peptides | Extended peptides | Proteins baseline → extended |
-| --- | ---: | ---: | --- |
-| Top 2 | 1,087 | 1,129 | 596 → 609 |
-| Top 3 | 1,493 | 1,563 | 596 → 609 |
+| Candidate list | Baseline peptides | Extended peptides |
+| --- | ---: | ---: |
+| Top 2 | 1,087 | 1,129 |
+| Top 3 | 1,493 | 1,563 |
 
-For the extended **Top 3** list, **32** added peptides relied on predicted 30-minute retention times (genuinely absent from the 30-minute detections), while **38** had observed 30-minute RT and usable quality evidence from the 60-minute data.
+Of the 70 additional peptides in the extended Top 3 list, 32 required a predicted 30-minute retention time; the other 38 had observed 30-minute RT.
 
-The iRT transfer validation on **4,033 shared panel peptides** reported **MAE 0.3328 min**, **RMSE 0.4235 min**, **95th-percentile absolute error 0.8943 min**, and **R² 0.9970**. This is a within-data transfer validation and is **not** proof of performance on other chromatographic systems.
+The iRT transfer analysis used **4,033 shared peptides** and reported:
 
-![Observed vs predicted retention time](results/figures/rt_predicted_vs_observed.png)
+| MAE | RMSE | 95th-percentile absolute error | R² |
+| ---: | ---: | ---: | ---: |
+| 0.3328 min | 0.4235 min | 0.8943 min | 0.9970 |
 
-![Baseline versus extended candidate lists](results/figures/precursor_list_coverage.png)
+These are within-dataset transfer results; accuracy on other chromatographic systems has not been established.
 
-See reproducible summary outputs in [`results/summaries/`](results/summaries/) and plots in [`results/figures/`](results/figures/). The source exports contain Polish column names and decimal commas.
+![Observed and predicted retention time](results/figures/rt_predicted_vs_observed.png)
 
-## Environment and execution
+![Candidate-list protein coverage](results/figures/precursor_list_coverage.png)
 
-**R packages:** `tidyverse`, `readxl`, `openxlsx`, `ggplot2`, `arrow`, `scales`. The code expects external files in a working directory and automatically locates prior stage outputs in that area.
+Additional plots and summary tables are available under [`results/`](results/).
 
-Required inputs (not bundled):
+## Running the analysis
 
-1. Human reference proteome FASTA with technical iRT standards;
-2. Excel file containing the 741-protein target panel;
-3. Four DIA-NN `--export-quant` reports in Parquet format: two 30-minute measurements and two 60-minute runs.
+The pipeline uses R with `tidyverse`, `readxl`, `openxlsx`, `ggplot2`, `arrow` and `scales`. Scripts are executed sequentially from **01 to 05** in a shared working directory.
 
-From a properly populated project working directory, execute scripts **01 → 02 → 03 → 04 → 05**. Consult [`docs/README.txt`](docs/README.txt) and [`docs/WEJSCIA_DO_PIPELINE.txt`](docs/WEJSCIA_DO_PIPELINE.txt) for original Polish file names and expected inputs. The scripts have not been independently rerun in this portfolio snapshot because input datasets were not provided.
+Required external inputs:
 
-## Research limitations
+1. Human reference proteome FASTA including iRT standards.
+2. Excel spreadsheet listing the 741 target proteins.
+3. Four DIA-NN Parquet exports (`--export-quant`): two 30-minute and two 60-minute runs.
 
-- Not every panel protein was detectable under the selected experimental conditions and filters; **609 / 741** is list coverage, not an assay-level sensitivity estimate.
-- Retention-time prediction supports scheduling candidate measurements but does **not** replace instrument method review and validation in Skyline.
-- The 95th-percentile RT error is an approximate guide, **not** a validated scheduled-PRM window.
-- Large raw/processed datasets are omitted intentionally; obtain appropriate rights and permissions before any release of full experimental data.
+Exact historical filenames and the dependencies between stages are described in [`docs/README.txt`](docs/README.txt) and [`docs/WEJSCIA_DO_PIPELINE.txt`](docs/WEJSCIA_DO_PIPELINE.txt). Each stage writes its own output directory and reads results from preceding stages.
 
-**Author:** Daniel Drabik · Jagiellonian University · Master's research.
+The original DIA-NN reports, FASTA and target-panel spreadsheet are not distributed here. **An end-to-end rerun therefore requires those external inputs**; the included R checks cover selected utility functions rather than the complete pipeline.
+
+## Interpretation
+
+Coverage refers to proteins for which peptide candidates passed the selection criteria; it is not analytical sensitivity. The resulting precursor lists support PRM method development but are not experimentally validated scheduled assays. Skyline review and instrument-level validation are still required.
+
+**Author:** Daniel Drabik · Jagiellonian University
