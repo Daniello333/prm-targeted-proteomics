@@ -1,5 +1,5 @@
-# Exported research metrics (summary only)
+# Reported study metrics
 
-The values in [`reported_study_metrics.csv`](reported_study_metrics.csv) are **transcribed summary statistics** from the original MSc analysis outputs. They were **not computed by the helper functions in this repository**. Original DIA-NN reports, target protein FASTA, full scripts and raw experimental data are not redistributed here.
+The values in [`reported_study_metrics.csv`](reported_study_metrics.csv) come from the original MSc analysis outputs. The repository includes all five analysis scripts, but not the DIA-NN reports, target-protein FASTA, panel spreadsheet or raw LC–MS data needed for an end-to-end rerun. Automated checks test selected utility functions only.
 
-The table describes candidate precursor lists, not experimentally confirmed scheduled-PRM assays. Consult the [research case study](https://github.com/Daniello333/Daniello333/blob/main/projects/prm-proteomics.md) for interpretation and limitations.
+These figures describe candidate precursor lists rather than experimentally confirmed scheduled-PRM assays. See the [research summary](https://github.com/Daniello333/Daniello333/blob/main/projects/prm-proteomics.md) for context.
