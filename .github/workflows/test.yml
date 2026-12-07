@@ -11,3 +11,4 @@ jobs:
         with:
           r-version: 'release'
       - run: Rscript test_selected_prm_methods.R
+      - run: Rscript examples/demo_prm_methods.R
